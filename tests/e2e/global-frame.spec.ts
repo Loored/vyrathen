@@ -122,3 +122,15 @@ test('vídeo de navegación y feedback real con movimiento normal', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.vyr-frame-section')).toHaveCSS('animation-name', 'none');
 });
+
+test('Ver escuadrón conserva el foco en el contenido de destino', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Laboratorio Aurora' })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Ver escuadrón' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Tu escuadrón', exact: true })).toBeVisible();
+  await expect(page.getByRole('main')).toBeFocused();
+});

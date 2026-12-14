@@ -70,6 +70,10 @@ export default function App(){
   const lastBattle=save.lastBattle;
 
   function go(next:Section) {setSection(next);window.scrollTo?.({top:0,behavior:'instant'});}
+  function openSquadFromHome() {
+    go('heroes');
+    requestAnimationFrame(() => document.getElementById('game-content')?.focus());
+  }
   function runBattle(){
     try{
       const battle=simulateCombat(PLAYER_TEAM,ENEMIES[save.selectedEnemy].heroes,save.seed);
@@ -91,7 +95,7 @@ export default function App(){
   function reset(){if(window.confirm('¿Restablecer todos los datos de la demo local?')){setSave({...INITIAL_SAVE});setNotice('Datos de demostración restablecidos.');}}
 
   return <GameFrame section={section} save={save} notice={notice} onNavigate={go} onReset={reset} onDismissNotice={()=>setNotice('')}>
-        {section==='inicio'&&<Home save={save} heroes={PLAYER_TEAM} onHeroes={()=>go('heroes')} onCombat={()=>go('combate')} onArchive={()=>go('archivo')} onAdvance={progressQuest} onClaim={claimQuest}/>}
+        {section==='inicio'&&<Home save={save} heroes={PLAYER_TEAM} onHeroes={openSquadFromHome} onCombat={()=>go('combate')} onArchive={()=>go('archivo')} onAdvance={progressQuest} onClaim={claimQuest}/>}
         {section==='heroes'&& (selectedHeroId ? <HeroProfile profile={toHeroProfile(PLAYER_TEAM.find(hero=>hero.id===selectedHeroId) ?? PLAYER_TEAM[0])} onBack={()=>{setRestoreHeroFocusId(selectedHeroId);setSelectedHeroId(null);}} onCombat={()=>go('combate')}/> : <HeroRoster profiles={PLAYER_TEAM.map(toHeroProfile)} lastConsultedId={lastConsultedHeroId} onOpen={id=>{setRestoreHeroFocusId(null);setLastConsultedHeroId(id);setSelectedHeroId(id);}} onCombat={()=>go('combate')}/> )}
         {section==='combate'&&<div className="vyr-combat-page">
           <PageHead eyebrow="SIMULADOR / 5 CONTRA 5" title="Cámara de combate" desc="Diez rondas, ventaja de tipos y resultado por K.O. Usa una semilla para obtener reportes reproducibles." right={<span className="outline-tag"><ShieldCheck size={16}/> MOTOR EXPERIMENTAL</span>}/>
