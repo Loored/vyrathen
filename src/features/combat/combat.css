@@ -70,6 +70,7 @@
 .vyr-combat-event .vyr-combat-cost { margin:10px 0 0; color:var(--vyr-muted); font-size:11px; }
 .vyr-combat-cost>span { display:block; margin-top:2px; color:var(--vyr-type-psico); }
 @media(min-width:1051px) {
+  .vyr-combat[data-recording="legacy"] .vyr-combat-identity { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; }
   .vyr-combat-page:has(.vyr-combat[data-recording="1"]) .page-head p { max-width:760px; font-size:12px; }
 }
 @media(max-width:480px) {
